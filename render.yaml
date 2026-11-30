@@ -1,0 +1,28 @@
+# Render Blueprint: tạo 1 web service + 1 PostgreSQL.
+# LƯU Ý: PostgreSQL gói free hết hạn sau 30 ngày. Đọc docs/02-GITHUB-VA-RENDER.md trước khi dùng thật.
+databases:
+  - name: pta-db
+    plan: free
+    region: singapore
+    ipAllowList: []
+
+services:
+  - type: web
+    name: periodic-table-adventure
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: pta-db
+          property: connectionString
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true

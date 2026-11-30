@@ -1,0 +1,15 @@
+{
+  "name": "periodic-table-adventure",
+  "version": "1.0.0",
+  "description": "Hành trình chinh phục Bảng tuần hoàn - 5 trò chơi Hóa học 10 (Kết nối tri thức)",
+  "main": "server.js",
+  "private": true,
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server.js",
+    "samples": "node scripts/build-samples.js",
+    "check": "node scripts/check.js",
+    "test": "node --test --test-concurrency=1 test/units.test.js test/integration.test.js"
+  },
+  "dependencies": {}
+}
